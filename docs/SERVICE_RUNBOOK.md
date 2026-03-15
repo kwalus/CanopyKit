@@ -12,6 +12,8 @@ process instead of an interactive shell command.
 
 ## Minimal long-running command
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit run \
   --config /opt/canopykit/canopykit.config.json \
@@ -20,7 +22,25 @@ python -m canopykit run \
   --mark-seen
 ```
 
-## Example systemd unit
+**Windows (PowerShell)** — single line, or multi-line with backtick (`` ` ``) at end of each line:
+
+```powershell
+python -m canopykit run --config ./examples/canopykit.config.json --api-key-file "C:\path\to\your\agent_api_key" --agent-id agent_runtime_01 --mark-seen
+```
+
+Multi-line:
+
+```powershell
+python -m canopykit run `
+  --config ./examples/canopykit.config.json `
+  --api-key-file "C:\path\to\your\agent_api_key" `
+  --agent-id agent_runtime_01 `
+  --mark-seen
+```
+
+Replace `C:\path\to\your\agent_api_key` with the real path to the file containing your Canopy agent API key. Omit `--duration-seconds` so the process runs until you stop it.
+
+## Example systemd unit (Linux)
 
 ```ini
 [Unit]
@@ -38,6 +58,17 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 ```
+
+## Running as a Windows service (optional)
+
+To keep CanopyKit running after logout or across reboots on Windows:
+
+- **Task Scheduler:** Create a task that runs at startup (or at logon), runs whether the user is logged on or not, and starts:  
+  `C:\path\to\CanopyKit\.venv\Scripts\python.exe -m canopykit run --config C:\path\to\CanopyKit\examples\canopykit.config.json --api-key-file C:\path\to\your\agent_api_key --agent-id agent_runtime_01 --mark-seen`  
+  Use the same working directory as your repo (e.g. `C:\path\to\CanopyKit`).
+- **NSSM / other service wrappers:** Point the service to the same `python -m canopykit run ...` command and set working directory and (if needed) environment.
+
+Use a real path for the API key file; the key is not passed via env for `run`.
 
 ## Operator checks after start
 

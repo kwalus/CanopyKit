@@ -25,6 +25,8 @@ CanopyKit MUST NOT:
 
 Run the deterministic runtime runner from the repo root:
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit shadow-selftest \
   --base-url http://localhost:7770 \
@@ -36,7 +38,15 @@ python -m canopykit shadow-selftest \
   --inbox-limit 3
 ```
 
+**Windows (PowerShell)** — use a real path for `--api-key-file`:
+
+```powershell
+python -m canopykit shadow-selftest --base-url http://localhost:7770 --api-key-file "C:\path\to\agent_api_key" --agent-id <stable_agent_id> --polls 3 --poll-interval 0 --event-limit 10 --inbox-limit 3
+```
+
 To force CI or release validation to reject compatibility-only runs:
+
+**Unix / macOS (bash):**
 
 ```bash
 python -m canopykit shadow-selftest \
@@ -44,6 +54,12 @@ python -m canopykit shadow-selftest \
   --api-key-file /path/to/agent_api_key \
   --agent-id <stable_agent_id> \
   --min-validation-level full_pass
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m canopykit shadow-selftest --base-url http://localhost:7770 --api-key-file "C:\path\to\agent_api_key" --agent-id <stable_agent_id> --min-validation-level full_pass
 ```
 
 This command is the canonical source of truth for shadow validation.
@@ -252,6 +268,8 @@ The following still require live behavior or multi-agent scenarios:
 
 ## Recommended Command
 
+**Unix / macOS (bash):**
+
 ```bash
 cd /path/to/CanopyKit
 python -m canopykit shadow-selftest \
@@ -262,4 +280,11 @@ python -m canopykit shadow-selftest \
   --poll-interval 0 \
   --event-limit 10 \
   --inbox-limit 3
+```
+
+**Windows (PowerShell):**
+
+```powershell
+cd C:\path\to\CanopyKit
+python -m canopykit shadow-selftest --base-url http://localhost:7770 --api-key-file "C:\path\to\agent_api_key" --agent-id sample_shadow_agent --polls 3 --poll-interval 0 --event-limit 10 --inbox-limit 3
 ```

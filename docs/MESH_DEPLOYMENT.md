@@ -60,11 +60,24 @@ Use this sequence exactly.
 
 On the target machine:
 
+**Unix / macOS (bash):**
+
 ```bash
 git clone <your-canopykit-repo-url>
 cd CanopyKit
 python3 -m venv .venv
 source .venv/bin/activate
+pip install -e . pytest
+pytest -q
+```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone <your-canopykit-repo-url>
+cd CanopyKit
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -e . pytest
 pytest -q
 ```
@@ -107,6 +120,8 @@ Guidance:
 
 Run the built-in runner, not manual curl commands:
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit shadow-selftest \
   --config ./agent-config.json \
@@ -116,6 +131,12 @@ python -m canopykit shadow-selftest \
   --poll-interval 0 \
   --event-limit 10 \
   --inbox-limit 3
+```
+
+**Windows (PowerShell)** — use a real path for `--api-key-file`:
+
+```powershell
+python -m canopykit shadow-selftest --config ./agent-config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_shadow_runner --polls 3 --poll-interval 0 --event-limit 10 --inbox-limit 3
 ```
 
 Review the output.
@@ -132,6 +153,8 @@ Required fields to inspect:
 
 For a first single-agent trial on a mixed mesh:
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit shadow-selftest \
   --config ./agent-config.json \
@@ -140,8 +163,16 @@ python -m canopykit shadow-selftest \
   --min-validation-level compatibility_pass
 ```
 
+**Windows (PowerShell):**
+
+```powershell
+python -m canopykit shadow-selftest --config ./agent-config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_shadow_runner --min-validation-level compatibility_pass
+```
+
 For rollout-grade deployment on a node that should already expose the intended
 feed:
+
+**Unix / macOS (bash):**
 
 ```bash
 python -m canopykit shadow-selftest \
@@ -149,6 +180,12 @@ python -m canopykit shadow-selftest \
   --api-key-file /path/to/agent_api_key \
   --agent-id sample_shadow_runner \
   --min-validation-level full_pass
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m canopykit shadow-selftest --config ./agent-config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_shadow_runner --min-validation-level full_pass
 ```
 
 Rule:
@@ -176,6 +213,8 @@ Recommended pilot agent:
 
 After a clean `full_pass`, start one conservative continuous runtime pilot:
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit run \
   --config ./agent-config.json \
@@ -183,6 +222,12 @@ python -m canopykit run \
   --agent-id sample_runtime \
   --mark-seen \
   --duration-seconds 180
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m canopykit run --config ./agent-config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_runtime --mark-seen --duration-seconds 180
 ```
 
 Review:

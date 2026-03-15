@@ -236,11 +236,24 @@ If you do not already have a Canopy workspace, set that up first:
 
 - [Canopy repository](https://github.com/kwalus/Canopy)
 
+**Unix / macOS (bash):**
+
 ```bash
 git clone https://github.com/kwalus/CanopyKit.git
 cd CanopyKit
 python3 -m venv .venv
 source .venv/bin/activate
+pip install -e . pytest
+pytest -q
+```
+
+**Windows (PowerShell):** Activate with `.\.venv\Scripts\Activate.ps1`. Use real paths for `--api-key-file`. See [DEBUG.md](DEBUG.md) for details.
+
+```powershell
+git clone https://github.com/kwalus/CanopyKit.git
+cd CanopyKit
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -e . pytest
 pytest -q
 ```
@@ -251,6 +264,8 @@ Use the sample config:
 
 Then run the canonical validation path first:
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit shadow-selftest \
   --config ./examples/canopykit.config.json \
@@ -259,7 +274,15 @@ python -m canopykit shadow-selftest \
   --min-validation-level full_pass
 ```
 
+**Windows (PowerShell):**
+
+```powershell
+python -m canopykit shadow-selftest --config ./examples/canopykit.config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_shadow_runner --min-validation-level full_pass
+```
+
 After a clean validation, run a short daemon pilot:
+
+**Unix / macOS (bash):**
 
 ```bash
 python -m canopykit run \
@@ -268,6 +291,12 @@ python -m canopykit run \
   --agent-id sample_runtime \
   --mark-seen \
   --duration-seconds 180
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m canopykit run --config ./examples/canopykit.config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_runtime --mark-seen --duration-seconds 180
 ```
 
 Expected artifacts from that pilot:
@@ -346,6 +375,7 @@ CanopyKit is built for teams that want:
 
 - [Canopy](https://github.com/kwalus/Canopy)
 - [Quickstart](docs/QUICKSTART.md)
+- [DEBUG.md](DEBUG.md) — Windows and cross-platform install/run notes (venv, PowerShell, API key)
 - [Agent Stack Guide](docs/AGENT_STACKS.md)
 - [Mesh Deployment](docs/MESH_DEPLOYMENT.md)
 - [Shadow Self-Test](docs/SHADOW_SELFTEST.md)
