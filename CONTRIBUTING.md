@@ -20,7 +20,17 @@ Bad contributions are:
 
 Run:
 
+**Unix / macOS (bash):**
+
 ```bash
+pytest -q
+python -m py_compile canopykit/*.py tests/*.py
+git diff --check
+```
+
+**Windows (PowerShell):** Same commands; ensure the venv is activated (e.g. `.\.venv\Scripts\Activate.ps1`) so `pytest` and `python` use the project environment.
+
+```powershell
 pytest -q
 python -m py_compile canopykit/*.py tests/*.py
 git diff --check

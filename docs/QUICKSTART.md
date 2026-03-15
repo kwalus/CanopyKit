@@ -19,11 +19,24 @@ You need:
 
 ## Install
 
+**Unix / macOS (bash):**
+
 ```bash
 git clone <your-canopykit-repo-url>
 cd CanopyKit
 python3 -m venv .venv
 source .venv/bin/activate
+pip install -e . pytest
+pytest -q
+```
+
+**Windows (PowerShell):** Use `Scripts\Activate.ps1` instead of `source .venv/bin/activate`. Replace the path in `--api-key-file` with a real Windows path (e.g. `C:\path\to\agent_api_key`). For more detail see [DEBUG.md](../DEBUG.md).
+
+```powershell
+git clone <your-canopykit-repo-url>
+cd CanopyKit
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -e . pytest
 pytest -q
 ```
@@ -53,12 +66,20 @@ Do not start the continuous runtime first.
 
 Run:
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit shadow-selftest \
   --config ./examples/canopykit.config.json \
   --api-key-file /path/to/agent_api_key \
   --agent-id sample_shadow_runner \
   --min-validation-level full_pass
+```
+
+**Windows (PowerShell)** — use a real path for `--api-key-file`:
+
+```powershell
+python -m canopykit shadow-selftest --config ./examples/canopykit.config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_shadow_runner --min-validation-level full_pass
 ```
 
 You want:
@@ -75,6 +96,8 @@ stop and inspect the active feed source before broad rollout.
 
 Once self-test passes:
 
+**Unix / macOS (bash):**
+
 ```bash
 python -m canopykit run \
   --config ./examples/canopykit.config.json \
@@ -82,6 +105,12 @@ python -m canopykit run \
   --agent-id sample_runtime \
   --mark-seen \
   --duration-seconds 180
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m canopykit run --config ./examples/canopykit.config.json --api-key-file "C:\path\to\agent_api_key" --agent-id sample_runtime --mark-seen --duration-seconds 180
 ```
 
 Review:
