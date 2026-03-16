@@ -42,6 +42,7 @@ class RunLoopConfig:
     poll_interval_seconds: int = 15
     heartbeat_fallback_seconds: int = 60
     request_timeout_seconds: float = 10.0
+    request_throttle_seconds: float = 0.2  # Throttle between API calls (default 200ms)
     event_limit: int = 50
     inbox_limit: int = 25
     watched_channel_ids: tuple[str, ...] = ()
@@ -577,6 +578,9 @@ class CanopyRunLoop:
         return outcomes
 
     def _resolve_channel_message(self, channel_id: str, message_id: str) -> Optional[Mapping[str, Any]]:
+        # Throttle API calls to avoid rate limiting
+        if self.config.request_throttle_seconds > 0:
+            time.sleep(self.config.request_throttle_seconds)
         response = requests.get(
             f"{self.config.base_url}/api/v1/channels/{channel_id}/messages",
             headers={"X-API-Key": self.config.api_key},
@@ -692,6 +696,7 @@ def build_run_config(
             heartbeat_fallback_seconds or effective.heartbeat_fallback_seconds,
         ),
         request_timeout_seconds=max(0.1, request_timeout_seconds),
+        request_throttle_seconds=max(0.0, effective.request_throttle_ms / 1000.0),
         event_limit=max(1, event_limit),
         inbox_limit=max(1, inbox_limit or effective.inbox_limit),
         watched_channel_ids=tuple(effective.watched_channel_ids),

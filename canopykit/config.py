@@ -18,6 +18,7 @@ class CanopyKitConfig:
     inbox_limit: int = 50
     claim_ttl_seconds: int = 120
     backlog_ceiling: int = 100
+    request_throttle_ms: int = 200  # Throttle between API calls to avoid rate limiting
     watched_channel_ids: tuple[str, ...] = ()
     agent_handles: tuple[str, ...] = ()
     agent_user_ids: tuple[str, ...] = ()
@@ -54,6 +55,7 @@ class CanopyKitConfig:
             inbox_limit=data.get("inbox_limit", 50),
             claim_ttl_seconds=data.get("claim_ttl_seconds", 120),
             backlog_ceiling=data.get("backlog_ceiling", 100),
+            request_throttle_ms=data.get("request_throttle_ms", 200),
             watched_channel_ids=tuple(data.get("watched_channel_ids", ())),
             agent_handles=tuple(data.get("agent_handles", ())),
             agent_user_ids=tuple(data.get("agent_user_ids", ())),
@@ -113,6 +115,7 @@ class CanopyKitConfig:
                 self.inbox_limit = reloaded.inbox_limit
                 self.claim_ttl_seconds = reloaded.claim_ttl_seconds
                 self.backlog_ceiling = reloaded.backlog_ceiling
+                self.request_throttle_ms = reloaded.request_throttle_ms
                 self.watched_channel_ids = reloaded.watched_channel_ids
                 self.agent_handles = reloaded.agent_handles
                 self.agent_user_ids = reloaded.agent_user_ids
